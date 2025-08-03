@@ -1,0 +1,162 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\avatar.png" />
+    <None Remove="Resources\avatartrailer.jpg" />
+    <None Remove="Resources\bell.png" />
+    <None Remove="Resources\castpiano.jpg" />
+    <None Remove="Resources\cerita.jpeg" />
+    <None Remove="Resources\charlizatheron.jpg" />
+    <None Remove="Resources\circle.png" />
+    <None Remove="Resources\classonion.jpg" />
+    <None Remove="Resources\corn.jpg" />
+    <None Remove="Resources\davebautista.jpg" />
+    <None Remove="Resources\download.png" />
+    <None Remove="Resources\dragon.jpg" />
+    <None Remove="Resources\edwartnorton.jpg" />
+    <None Remove="Resources\ethanhawke.jpg" />
+    <None Remove="Resources\ferryirawan.jpg" />
+    <None Remove="Resources\frazerharrison.jpg" />
+    <None Remove="Resources\gagal.jpg" />
+    <None Remove="Resources\gayarambut.jpg" />
+    <None Remove="Resources\ghostrider.jpg" />
+    <None Remove="Resources\glassonion.jpg" />
+    <None Remove="Resources\glassoniontrailer.jpg" />
+    <None Remove="Resources\grozila.jpg" />
+    <None Remove="Resources\harrypotter.jpg" />
+    <None Remove="Resources\hotellux.jpg" />
+    <None Remove="Resources\hughgrant.jpg" />
+    <None Remove="Resources\inception.jpg" />
+    <None Remove="Resources\iron.jpg" />
+    <None Remove="Resources\jamescameron.jpg" />
+    <None Remove="Resources\janellemonae.jpg" />
+    <None Remove="Resources\joker.jpg" />
+    <None Remove="Resources\katewinslet.jpg" />
+    <None Remove="Resources\kerrywashington.jpg" />
+    <None Remove="Resources\kityoung.jpg" />
+    <None Remove="Resources\kompas.jpg" />
+    <None Remove="Resources\left-arrow.png" />
+    <None Remove="Resources\left.png" />
+    <None Remove="Resources\michelleeyon.jpg" />
+    <None Remove="Resources\nagitaslavina.jpg" />
+    <None Remove="Resources\nasyamarcella.jpg" />
+    <None Remove="Resources\natashaniole.jpg" />
+    <None Remove="Resources\paulfeig.jpg" />
+    <None Remove="Resources\pina.jpg" />
+    <None Remove="Resources\play.png" />
+    <None Remove="Resources\rachelbloom.jpg" />
+    <None Remove="Resources\reza.jpeg" />
+    <None Remove="Resources\salt.jpg" />
+    <None Remove="Resources\salttrailer.jpg" />
+    <None Remove="Resources\samworthington.jpg" />
+    <None Remove="Resources\schoolforgoodandevil.jpeg" />
+    <None Remove="Resources\schoolforgoodandeviltrailer.jpeg" />
+    <None Remove="Resources\search.png" />
+    <None Remove="Resources\share.png" />
+    <None Remove="Resources\shiapman.jpg" />
+    <None Remove="Resources\shiapmantrailer.jpg" />
+    <None Remove="Resources\sincity.jpg" />
+    <None Remove="Resources\sophiaannecaruso.jpg" />
+    <None Remove="Resources\startrek.jpg" />
+    <None Remove="Resources\starwar.jpg" />
+    <None Remove="Resources\starwar1.jpg" />
+    <None Remove="Resources\terminator.jpg" />
+    <None Remove="Resources\thewitcher.jpg" />
+    <None Remove="Resources\walle.jpg" />
+    <None Remove="Resources\zoesaldana.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\avatar.png" />
+    <EmbeddedResource Include="Resources\avatartrailer.jpg" />
+    <EmbeddedResource Include="Resources\bell.png" />
+    <EmbeddedResource Include="Resources\castpiano.jpg" />
+    <EmbeddedResource Include="Resources\cerita.jpeg" />
+    <EmbeddedResource Include="Resources\charlizatheron.jpg" />
+    <EmbeddedResource Include="Resources\circle.png" />
+    <EmbeddedResource Include="Resources\corn.jpg" />
+    <EmbeddedResource Include="Resources\davebautista.jpg" />
+    <EmbeddedResource Include="Resources\download.png" />
+    <EmbeddedResource Include="Resources\dragon.jpg" />
+    <EmbeddedResource Include="Resources\edwartnorton.jpg" />
+    <EmbeddedResource Include="Resources\ethanhawke.jpg" />
+    <EmbeddedResource Include="Resources\ferryirawan.jpg" />
+    <EmbeddedResource Include="Resources\frazerharrison.jpg" />
+    <EmbeddedResource Include="Resources\gagal.jpg" />
+    <EmbeddedResource Include="Resources\gayarambut.jpg" />
+    <EmbeddedResource Include="Resources\glassonion.jpg" />
+    <EmbeddedResource Include="Resources\glassoniontrailer.jpg" />
+    <EmbeddedResource Include="Resources\grozila.jpg" />
+    <EmbeddedResource Include="Resources\harrypotter.jpg" />
+    <EmbeddedResource Include="Resources\hughgrant.jpg" />
+    <EmbeddedResource Include="Resources\iron.jpg" />
+    <EmbeddedResource Include="Resources\jamescameron.jpg" />
+    <EmbeddedResource Include="Resources\janellemonae.jpg" />
+    <EmbeddedResource Include="Resources\joker.jpg" />
+    <EmbeddedResource Include="Resources\katewinslet.jpg" />
+    <EmbeddedResource Include="Resources\kerrywashington.jpg" />
+    <EmbeddedResource Include="Resources\kityoung.jpg" />
+    <EmbeddedResource Include="Resources\kompas.jpg" />
+    <EmbeddedResource Include="Resources\left-arrow.png" />
+    <EmbeddedResource Include="Resources\left.png" />
+    <EmbeddedResource Include="Resources\michelleeyon.jpg" />
+    <EmbeddedResource Include="Resources\nagitaslavina.jpg" />
+    <EmbeddedResource Include="Resources\nasyamarcella.jpg" />
+    <EmbeddedResource Include="Resources\natashaniole.jpg" />
+    <EmbeddedResource Include="Resources\paulfeig.jpg" />
+    <EmbeddedResource Include="Resources\pina.jpg" />
+    <EmbeddedResource Include="Resources\play.png" />
+    <EmbeddedResource Include="Resources\rachelbloom.jpg" />
+    <EmbeddedResource Include="Resources\reza.jpeg" />
+    <EmbeddedResource Include="Resources\salt.jpg" />
+    <EmbeddedResource Include="Resources\salttrailer.jpg" />
+    <EmbeddedResource Include="Resources\samworthington.jpg" />
+    <EmbeddedResource Include="Resources\schoolforgoodandevil.jpeg" />
+    <EmbeddedResource Include="Resources\schoolforgoodandeviltrailer.jpeg" />
+    <EmbeddedResource Include="Resources\search.png" />
+    <EmbeddedResource Include="Resources\share.png" />
+    <EmbeddedResource Include="Resources\shiapman.jpg" />
+    <EmbeddedResource Include="Resources\shiapmantrailer.jpg" />
+    <EmbeddedResource Include="Resources\sincity.jpg" />
+    <EmbeddedResource Include="Resources\sophiaannecaruso.jpg" />
+    <EmbeddedResource Include="Resources\startrek.jpg" />
+    <EmbeddedResource Include="Resources\starwar.jpg" />
+    <EmbeddedResource Include="Resources\starwar1.jpg" />
+    <EmbeddedResource Include="Resources\terminator.jpg" />
+    <EmbeddedResource Include="Resources\thewitcher.jpg" />
+    <EmbeddedResource Include="Resources\walle.jpg" />
+    <EmbeddedResource Include="Resources\zoesaldana.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="sqlite-net-pcl" Version="1.8.116" />
+    <PackageReference Include="Xamarin.CommunityToolkit" Version="2.0.5" />
+    <PackageReference Include="Xamarin.Forms" Version="5.0.0.2545" />
+    <PackageReference Include="Xamarin.Essentials" Version="1.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Views\CastDirectorPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\LatestMoviePage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\MovieDetailPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\TopRatedPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

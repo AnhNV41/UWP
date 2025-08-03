@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MovieApp.Views.TopRatedPage" Background="#1A1A1A">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!--Page Header-->
+        <Label Grid.Row="0" Text="Top rated" FontSize="20" TextColor="White" FontFamily="Arial" FontAttributes="Bold" VerticalOptions="Center" HorizontalOptions="Center"/>
+        <!--Top Rated Movie List-->
+        <CollectionView ItemsSource="{Binding DisplayTopRatedList}"
+                            HorizontalScrollBarVisibility="Never"
+                            VerticalScrollBarVisibility="Never"
+                            Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <AbsoluteLayout>
+                            <Frame WidthRequest="240" HeightRequest="130" CornerRadius="20" Padding="0" Margin="10,10,0,0">
+                                <Image Source="{Binding ImageSource}" Aspect="AspectFill" />
+                            </Frame>
+                            <StackLayout>
+                                <Frame HeightRequest="15" WidthRequest="50" CornerRadius="8" HorizontalOptions="End" VerticalOptions="Center" Margin="200,25,10,10" Padding="0" Background="#CFDDE4">
+                                    <Label Text="Series" FontAttributes="Bold" TextColor="#2496FF" FontSize="10" FontFamily="Arial" VerticalTextAlignment="Center" VerticalOptions="Center" HorizontalTextAlignment="Center"/>
+                                </Frame>
+                                <Label Text="The Witcher: Blood Origin" TextColor="White" FontFamily="Arial" FontAttributes="Bold" FontSize="17" Margin="20,30,0,0"/>
+                                <Label Text="On Going . Thriller" FontFamily="Arial" TextColor="White"  FontSize="13" Margin="20,0,0,5"/>
+                            </StackLayout>
+                        </AbsoluteLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical"
+                                 Span="2"/>
+            </CollectionView.ItemsLayout>
+        </CollectionView>
+    </Grid>
+</ContentPage>

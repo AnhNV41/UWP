@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MovieApp.Helper;assembly=MovieApp"   
+             xmlns:xct="http://xamarin.com/schemas/2020/toolkit" 
+             x:Class="MovieApp.Views.MovieDetailPage" Background="#1A5879">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="1.5*"/>
+        </Grid.RowDefinitions>
+        <!--Media Play-->
+        <AbsoluteLayout IsVisible="{Binding IsBegin}">
+            <Frame Padding="0" IsClippedToBounds="True"  VerticalOptions="Center" HorizontalOptions="Center" Margin="10,10,10,0" CornerRadius="15">
+                <Image Source="{Binding TrailerLatestMovie}" VerticalOptions="Center" HorizontalOptions="Center" Aspect="AspectFill" WidthRequest="480" HeightRequest="300"/>
+            </Frame>
+            <StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Frame Padding="0" IsClippedToBounds="True"  VerticalOptions="Center" HorizontalOptions="End" CornerRadius="15" Margin="20,25,10,0">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BackCommand}"/>
+                        </Frame.GestureRecognizers>
+                        <Image Source="{local:ImageResource MovieApp.Resources.left.png}" VerticalOptions="Center" HorizontalOptions="Center" Aspect="AspectFill" WidthRequest="30" HeightRequest="30" />
+                    </Frame>
+                    <Frame Padding="0" IsClippedToBounds="True"  VerticalOptions="Center" HorizontalOptions="End" CornerRadius="15" Margin="380,25,10,0">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShareCommand}"/>
+                        </Frame.GestureRecognizers>
+                        <Image Source="{local:ImageResource MovieApp.Resources.share.png}" VerticalOptions="Center" HorizontalOptions="Center" Aspect="AspectFill" WidthRequest="30" HeightRequest="30" />
+                    </Frame>
+                </StackLayout>
+                <StackLayout  VerticalOptions="Center" HorizontalOptions="Center" Margin="0,40,0,0">
+                    <Frame Padding="0" IsClippedToBounds="True"  VerticalOptions="Center" HorizontalOptions="Center" CornerRadius="15" >
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding PlayCommand}"/>
+                        </Frame.GestureRecognizers>
+                        <Image Source="{local:ImageResource MovieApp.Resources.play.png}" VerticalOptions="Center" HorizontalOptions="Center" Aspect="AspectFill" WidthRequest="80" HeightRequest="80" />
+                    </Frame>
+                    <Label Text="Play trailer" TextColor="White" HorizontalOptions="Center" FontFamily="Arial" FontSize="14"/>
+                </StackLayout>
+            </StackLayout>
+        </AbsoluteLayout>
+        <Frame Padding="0" IsClippedToBounds="True"  VerticalOptions="Center" HorizontalOptions="Center" Margin="10,10,10,0" CornerRadius="15" IsVisible="{Binding IsPlay}">
+            <xct:MediaElement Source="{Binding TrailerMediaSource}" ShowsPlaybackControls="True" IsLooping="True" AutoPlay="False"  IsVisible="{Binding IsPlay}" VerticalOptions="Center" HorizontalOptions="Center" Aspect="AspectFill" WidthRequest="480" HeightRequest="300"/>
+        </Frame>
+        <!--Detail Information-->
+        <local:CustomFrame Grid.Row="1" CornerRadius="10" Background="#1A1A1A" Padding="0">
+            <StackLayout Spacing="18" Margin="20,8,0,0">
+                <BoxView HeightRequest="5" WidthRequest="50" HorizontalOptions="Center" Background="#D9D9D9" CornerRadius="2"/>
+                <Label Text="{Binding Title}" TextColor="#F2F2F2" FontAttributes="Bold" FontSize="25"/>
+                <StackLayout Orientation="Horizontal" HeightRequest="40" Spacing="10">
+                    <Frame BorderColor="White" HeightRequest="40" VerticalOptions="Center" HorizontalOptions="Center" Padding="0" WidthRequest="45" CornerRadius="10">
+                        <Label Text="18+" TextColor="#F2F2F2" VerticalOptions="Center" HorizontalOptions="Center" FontSize="10" FontAttributes="Bold"/>
+                    </Frame>
+                    <Label Text="3h 12m" TextColor="#B8BBC6" FontSize="13.5"/>
+                    <Frame BackgroundColor="#B8BBC6" Padding="0" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="5" HeightRequest="5" CornerRadius="3"/>
+                    <Label Text="Sci-Fi  2022" TextColor="#B8BBC6" FontSize="13.5"/>
+                </StackLayout>
+                <StackLayout Orientation="Horizontal" Spacing="40">
+                    <StackLayout Margin="0">
+                        <Frame Padding="0" HeightRequest="25">
+                            <Image Source="{local:ImageResource MovieApp.Resources.download.png}"/>
+                        </Frame>
+                        <Label Text="Download" HorizontalTextAlignment="Center" TextColor="#F2F2F2" WidthRequest="70" FontSize="13.5"/>
+                    </StackLayout>
+                    <Frame Background="#2496FF" HeightRequest="28" WidthRequest="350" CornerRadius="25" Margin="0,0,20,0" Padding="0">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding PlayCommand}"/>
+                        </Frame.GestureRecognizers>
+                        <Label Text="Play now" TextColor="White" FontSize="15" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Frame>
+                </StackLayout>
+                <Label Text="Jake Sully and Ney'tiri have formed a family and are doing everything to stay together. However, they must leave their home and explore the regions of Pandora." HorizontalTextAlignment="Start" FontSize="15" TextColor="#B7BBC6" Margin="0,0,20,0"/>
+                <StackLayout Orientation="Horizontal" >
+                    <StackLayout>
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CastCommand}"/>
+                        </StackLayout.GestureRecognizers>
+                        <Label Text="Cast" TextColor="{Binding CastTextColor}" FontAttributes="Bold"/>
+                        <BoxView Background="{Binding CastColor}" HeightRequest="2"/>
+                    </StackLayout>
+                    <StackLayout>
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding DirectorCommand}"/>
+                        </StackLayout.GestureRecognizers>
+                        <Label Text="Director &amp; Crew" TextColor="{Binding DirectorTextColor}" FontAttributes="Bold"/>
+                        <BoxView Background="{Binding DirectorColor}" HeightRequest="2"/>
+                    </StackLayout>
+                    <Label Text="See all" TextColor="#2496FF" FontSize="13" FontFamily="Arial" FontAttributes="Bold" Margin="250,0
+                           ,10,0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding TapCommand}"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </StackLayout>
+                <!--Cast Director & Crew-->
+                <CollectionView Margin="0,0,0,0"
+                    ItemsSource="{Binding CastDirectorList}"
+                    HorizontalScrollBarVisibility="Never"
+                    VerticalScrollBarVisibility="Never" 
+                    x:Name="collection" >
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate >
+                            <Grid Margin="10,0,0,0" WidthRequest="90">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="90"/>
+                                    <RowDefinition Height="21"/>
+                                    <RowDefinition Height="20"/>
+                                </Grid.RowDefinitions>
+                                <Frame Padding="0" WidthRequest="90" HeightRequest="90" CornerRadius="15" HorizontalOptions="Center" VerticalOptions="Center">
+                                    <Image Source="{Binding ImageSource}" Aspect="AspectFill" />
+                                </Frame>
+                                <Label Grid.Row="1" Text="{Binding Title}" MaxLines="1" LineBreakMode="TailTruncation" FontAttributes="Bold" FontSize="14" FontFamily="Arial" TextColor="#F2F2F2" HorizontalTextAlignment="Start" VerticalTextAlignment="Center" Margin="0,0,5,0"/>
+                                <Label Grid.Row="2" Text="Jake Sully" FontSize="13" FontFamily="Arial" TextColor="#B7BBC6" Margin="0,0,0,0"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Horizontal"/>
+                    </CollectionView.ItemsLayout>
+                </CollectionView>
+            </StackLayout>
+        </local:CustomFrame>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,275 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MovieApp.Helper;assembly=MovieApp"   
+             x:Class="MovieApp.MainPage" Background="#1A1A1A" >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="325"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Frame Grid.Row="0" Margin="0,0,0,0">
+            <Frame.Background>
+                <LinearGradientBrush StartPoint="0,0"
+                          EndPoint="0,1">
+                    <GradientStop Color="#1A1A1A"
+                  Offset="0.0" />
+                    <GradientStop Color="#1A1A1A"
+                  Offset="0.25" />
+                    <GradientStop Color="{Binding BackgroundColor}"
+                  Offset="0.75" />
+                    <GradientStop Color="#1A1A1A"
+                  Offset="1.0" />
+                </LinearGradientBrush>
+            </Frame.Background>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="70"/>
+                    <RowDefinition Height="215"/>
+                    <RowDefinition Height="8"/>
+                </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition Height="45"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Label Text="Welcome back," TextColor="#E1E2E2" FontSize="10" Grid.Column="0" Margin="0,0,0,0" VerticalOptions="Start" FontFamily="Arial"/>
+                        <StackLayout Grid.Column="1" Orientation="Horizontal" Margin="230,0,0,0" Spacing="20">
+                                <Image Source="{local:ImageResource MovieApp.Resources.bell.png}"/>
+                                <Image Source="{local:ImageResource MovieApp.Resources.search.png}"/>
+                            </StackLayout>
+                        </Grid>
+                        <Label Grid.Row="1" Text="Yacob Krisna" VerticalTextAlignment="Start" FontAttributes="Bold" FontSize="23" TextColor="#F2F2F2" VerticalOptions="Start" FontFamily="Arial"  Margin="0,0,0,0"/>
+                    </Grid>
+                <!--Live Movie List-->
+                    <CollectionView Grid.Row="1"
+                       Margin="0,0,0,0"
+                       ItemsSource="{Binding DisplayLiveMovieList}"
+                       HorizontalScrollBarVisibility="Never"  
+                       HorizontalOptions="Center"
+                       SelectionMode="Single"
+                       SelectedItem="{Binding SelectedLiveMovie}"
+                       Background="Transparent">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                            <Grid BackgroundColor="Transparent" HorizontalOptions="Center">
+                                <Frame BorderColor="{Binding Color}"  
+                                       CornerRadius="20"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="CenterAndExpand" 
+                                       Padding="0" 
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="210" >
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="200"/>
+                                            <ColumnDefinition Width="160"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackLayout>
+                                            <Grid HeightRequest="30">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="1.6*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Frame Grid.Column="0" Margin="10,13,0,0" CornerRadius="8" Padding="0" Background="#FFE0E0" >
+                                                    <Label Text=".Live now" FontAttributes="Bold" TextColor="Red" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" FontSize="12"/>
+                                                </Frame>
+                                            </Grid>
+                                            <Label Text="Nonton bareng" FontSize="20" TextColor="White" FontAttributes="Bold" Margin="10,0,0,0"/>
+                                            <Label Text="{Binding Title}" FontSize="20" TextColor="White" FontAttributes="Bold" Margin="10,0,0,0"/>
+                                            <Label Text="Nobar Livestream Ashiap man 2022 disini" TextColor="White" Margin="10,0,0,0" FontSize="15"/>
+                                            <Grid HeightRequest="40">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="1.5*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Frame Grid.Column="0" Margin="10,5,0,10" CornerRadius="12" Padding="0" Background="#2496FF" >
+                                                    <!--<Frame.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding MovieDetailTapCommand}"/>
+                                                    </Frame.GestureRecognizers>-->
+                                                    <Label Text="Click here" FontAttributes="Bold" TextColor="White" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" FontSize="10"/>
+                                                </Frame>
+                                            </Grid>
+                                        </StackLayout>
+                                        <Grid Grid.Column="1" Padding="0" >
+                                            <Image Source="{Binding ImageSource}" 
+                                                   Aspect="AspectFill"/>
+                                        </Grid>
+                                    </Grid>
+                                    <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup Name="SelectedStates">
+                                                <VisualState Name="Selected">
+                                                    <VisualState.Setters>
+                                                        <Setter Property="BackgroundColor" Value="Transparent" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                            <VisualState Name="Disabled">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                </Frame>
+                            </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                        <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Horizontal"
+                                   HorizontalItemSpacing="9"/>
+                        </CollectionView.ItemsLayout>
+                    </CollectionView>
+                    <StackLayout Orientation="Horizontal" Margin="0,0,0,0" Grid.Row="2" HeightRequest="8">
+                    <Frame x:Name="firstSelected" WidthRequest="8" HeightRequest="8" Padding="0" CornerRadius="4" IsClippedToBounds="True" Background="{Binding FirstSelectedColor}"/>
+                    <Frame x:Name="secondSelected" WidthRequest="8" HeightRequest="8" Padding="0" CornerRadius="4" IsClippedToBounds="True" Background="{Binding SecondSelectedColor}"/>
+                    <Frame x:Name="thirdSelected" WidthRequest="8" HeightRequest="8" Padding="0" CornerRadius="4" IsClippedToBounds="True" Background="{Binding ThirdSelectedColor}"/>
+                    <Frame x:Name="fourthSelected" WidthRequest="8" HeightRequest="8" Padding="0" CornerRadius="4" IsClippedToBounds="True" Background="{Binding FourthSelectedColor}"/>
+                    <Frame x:Name="fifthSelected" WidthRequest="8" HeightRequest="8" Padding="0" CornerRadius="4" IsClippedToBounds="True" Background="{Binding FifthSelectedColor}"/>
+                    </StackLayout>
+                <Label/>
+                <!--<CollectionView Grid.Row="2"
+                       SelectionChanged="lastmovieList_SelectionChanged"
+                       ItemsSource="{Binding DisplayLiveMovieList}"
+                       HorizontalScrollBarVisibility="Never"   
+                       SelectionMode="Single"
+                       HeightRequest="0"
+                       SelectedItem="{Binding SelectedLiveMovie}" 
+                       Background="Transparent">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid WidthRequest="8" Margin="20,0,0,0">
+                                <Frame WidthRequest="8" HeightRequest="8" Padding="0" CornerRadius="4" Background="Gray" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Horizontal"
+                                   HorizontalItemSpacing="0"/>
+                    </CollectionView.ItemsLayout>
+                </CollectionView>-->
+            </Grid>
+        </Frame>
+            <Grid Margin="20,15,0,0" Grid.Row="1" Background="#1A1A1A">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition Height="225"/>
+                    <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="145"/>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Text="Latest movies" TextColor="#F2F2F2" FontAttributes="Bold" FontSize="18" VerticalOptions="Start" FontFamily="Arial" Margin="0,0,0,0"/>
+                    <Label Grid.Column="2" Text="See all" TextColor="#2496FF" FontAttributes="Bold" FontSize="13" FontFamily="Arial" VerticalOptions="Center" HorizontalOptions="End" Margin="0,0,30,0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AllLatestMovieTapCommand}"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+                <!--Latest Movie List-->
+                <CollectionView Grid.Row="1"
+                ItemsSource="{Binding DisplayLastMovieList}"
+                HorizontalScrollBarVisibility="Never"
+                VerticalScrollBarVisibility="Never" 
+                x:Name="collection"
+                SelectedItem="{Binding SelectedLastestMovie}"
+                SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate >
+                            <Grid Margin="10,0,0,0" WidthRequest="115">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="130"/>
+                                    <RowDefinition Height="40"/>
+                                    <RowDefinition Height="40"/>
+                                </Grid.RowDefinitions>
+                                <AbsoluteLayout Grid.Row="0" HeightRequest="140">
+                                    <Frame Padding="0" WidthRequest="110" HeightRequest="130" CornerRadius="15" HorizontalOptions="Center" VerticalOptions="Center">
+                                        <!--<Frame.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding MovieDetailTapCommand}"/>
+                                        </Frame.GestureRecognizers>-->
+                                        <Image Source="{Binding ImageSource}" Aspect="AspectFill" />
+                                    </Frame>
+                                    <StackLayout>
+                                        <Frame HeightRequest="15" WidthRequest="40" CornerRadius="6" HorizontalOptions="Center" VerticalOptions="Center" Margin="60,10,10,10" Padding="0" Background="#CFDDE4">
+                                            <Label Text="Movie" FontAttributes="Bold" TextColor="#2496FF" FontSize="10" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Margin="0,2,0,0" FontFamily="Arial">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding MovieDetailTapCommand}"/>
+                                                </Label.GestureRecognizers>
+                                            </Label>
+                                        </Frame>
+                                    </StackLayout>
+                                </AbsoluteLayout>
+                                <Label Grid.Row="1" Text="{Binding Title}" MaxLines="2" LineBreakMode="TailTruncation" FontAttributes="Bold" FontSize="16" FontFamily="Arial" TextColor="#F2F2F2" HorizontalTextAlignment="Start" VerticalTextAlignment="Center" Margin="0,0,15,0">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding MovieDetailTapCommand}"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Grid.Row="2" Text="3h 12m" FontSize="13" FontFamily="Arial" TextColor="#B8BBC6" Margin="0,0,0,9"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Horizontal"/>
+                    </CollectionView.ItemsLayout>
+                </CollectionView>
+            </Grid>
+            <Grid Grid.Row="2" Margin="0,35,0,0" RowSpacing="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Text="Top rated" TextColor="#F2F2F2" FontFamily="Arial" FontAttributes="Bold" FontSize="18" VerticalOptions="Start" Margin="15,10,0,0"/>
+                    <Label Grid.Column="2" Text="See all" FontFamily="Arial" TextColor="#2496FF" FontAttributes="Bold" FontSize="13" VerticalOptions="Center" HorizontalOptions="End"  Margin="0,8,30,0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AllTopRatedTapCommand}"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+                <!--Top Rated Movie List-->
+                <CollectionView ItemsSource="{Binding DisplayTopRated}"
+                            HorizontalScrollBarVisibility="Never"
+                            VerticalScrollBarVisibility="Never"
+                            Grid.Row="1">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <AbsoluteLayout>
+                                    <Frame WidthRequest="250" HeightRequest="135" CornerRadius="20" Padding="0" Margin="15,10,0,0">
+                                        <Image Source="{Binding ImageSource}" Aspect="AspectFill" />
+                                    </Frame>
+                                    <StackLayout>
+                                        <Frame HeightRequest="15" WidthRequest="50" CornerRadius="8" HorizontalOptions="End" VerticalOptions="Center" Margin="200,25,10,10" Padding="0" Background="#CFDDE4">
+                                            <Label Text="Series" FontAttributes="Bold" TextColor="#2496FF" FontSize="10" FontFamily="Arial" VerticalTextAlignment="Center" VerticalOptions="Center" HorizontalTextAlignment="Center" Margin="0,2,0,0"/>
+                                        </Frame>
+                                        <Label Text="{Binding Title}" TextColor="#F2F2F2" FontFamily="Arial" FontAttributes="Bold" FontSize="17" Margin="20,45,0,0"/>
+                                        <StackLayout Orientation="Horizontal" Margin="22,0,0,5">
+                                            <Label Text="{Binding Time}" FontFamily="Arial" TextColor="#B8BBC6"  FontSize="13"/>
+                                            <Frame Padding="0" WidthRequest="5" HeightRequest="5" CornerRadius="3" HorizontalOptions="Center" VerticalOptions="Center" Background="#B8BBC6"/>
+                                            <Label Text="{Binding Category}" FontFamily="Arial" TextColor="#B8BBC6"  FontSize="13"/>
+                                    </StackLayout>
+                                    </StackLayout>
+                                </AbsoluteLayout>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Horizontal"/>
+                    </CollectionView.ItemsLayout>
+                </CollectionView>
+            </Grid>
+    </Grid>
+</ContentPage>

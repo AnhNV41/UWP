@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MovieApp.Views.LatestMoviePage" Background="#1A1A1A">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!--Page Header-->
+        <Label Grid.Row="0" Text="Latest Movies" TextColor="White" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+        <!--Lastest Movie List-->
+        <CollectionView Grid.Row="1"
+                ItemsSource="{Binding DisplayLastMovieList}"
+                HorizontalOptions="Center"
+                Margin="10"
+                HorizontalScrollBarVisibility="Never"
+                VerticalScrollBarVisibility="Never" 
+                x:Name="collection" >
+            <CollectionView.ItemTemplate>
+                <DataTemplate >
+                    <Grid Margin="15,0,0,0" WidthRequest="115">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="120"/>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="50"/>
+                        </Grid.RowDefinitions>
+                        <AbsoluteLayout Grid.Row="0" HeightRequest="140">
+                            <Frame Padding="0" WidthRequest="115" HeightRequest="130" CornerRadius="15" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Image Source="{Binding ImageSource}" Aspect="AspectFill" />
+                            </Frame>
+                            <StackLayout>
+                                <Frame HeightRequest="15" WidthRequest="40" CornerRadius="6" HorizontalOptions="Center" VerticalOptions="Center" Margin="60,10,10,10" Padding="0" Background="#CFDDE4">
+                                    <Label Text="Movie" FontAttributes="Bold" TextColor="#2496FF" FontSize="10" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Margin="0,2,0,0" FontFamily="Arial"/>
+                                </Frame>
+                            </StackLayout>
+                        </AbsoluteLayout>
+                        <Label Grid.Row="1" Text="{Binding Title}" MaxLines="2" LineBreakMode="TailTruncation" FontAttributes="Bold" FontSize="16" FontFamily="Arial" TextColor="White" HorizontalTextAlignment="Start" VerticalTextAlignment="Center" Margin="0,0,30,0"/>
+                        <Label Grid.Row="2" Text="3h 12m" FontSize="12" FontFamily="Arial" TextColor="#E5E7E9 " Margin="0,0,0,5"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Horizontal"
+                             Span="2"/>
+            </CollectionView.ItemsLayout>
+        </CollectionView>
+    </Grid>
+</ContentPage>
